@@ -45,17 +45,35 @@ class E8Structure:
     DIMENSION = 248
     WEYL_ORDER = 696729600
     
-    # Simple roots of E8 (8 vectors in 8D)
+    # Euclidean simple roots, in Bourbaki order. Their Gram matrix is
+    # the E8 Cartan matrix, with node 2 attached to node 4.
     SIMPLE_ROOTS = [
-        [2, -1, 0, 0, 0, 0, 0, 0],
-        [-1, 2, -1, 0, 0, 0, 0, 0],
-        [0, -1, 2, -1, 0, 0, 0, 0],
-        [0, 0, -1, 2, -1, 0, 0, 0],
-        [0, 0, 0, -1, 2, -1, 0, 0],
-        [0, 0, 0, 0, -1, 2, -1, 0],
-        [0, 0, 0, 0, 0, -1, 2, -1],
-        [0, 0, 0, 0, 0, 0, -1, 2]
+        [0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5],
+        [1, 1, 0, 0, 0, 0, 0, 0],
+        [-1, 1, 0, 0, 0, 0, 0, 0],
+        [0, -1, 1, 0, 0, 0, 0, 0],
+        [0, 0, -1, 1, 0, 0, 0, 0],
+        [0, 0, 0, -1, 1, 0, 0, 0],
+        [0, 0, 0, 0, -1, 1, 0, 0],
+        [0, 0, 0, 0, 0, -1, 1, 0],
     ]
+
+    @classmethod
+    def roots(cls) -> Tuple[Tuple[float, ...], ...]:
+        """Close the simple roots under reflections, in lexicographic order."""
+        roots = set(map(tuple, cls.SIMPLE_ROOTS))
+        pending = list(roots)
+        while pending:
+            x = pending.pop()
+            for alpha in cls.SIMPLE_ROOTS:
+                # |alpha|² = 2. All intermediate values are small multiples
+                # of 1/4 and exactly representable in binary.
+                dot = sum(a * b for a, b in zip(x, alpha))
+                reflected = tuple(a - dot * b for a, b in zip(x, alpha))
+                if reflected not in roots:
+                    roots.add(reflected)
+                    pending.append(reflected)
+        return tuple(sorted(roots))
 
 
 # ============================================================================
@@ -470,7 +488,7 @@ def discover_patterns():
         print(f"  Dimension: {E8Structure.DIMENSION}")
         print(f"  Weyl group order: {E8Structure.WEYL_ORDER:,}")
         print(f"\n  Simple roots: 8 vectors in 8D space")
-        print(f"  Root system: 240 roots total")
+        print(f"  Root system: {len(E8Structure.roots())} roots total")
         print(f"  Fundamental group: Trivial")
         print(f"\n  E8 is the largest exceptional Lie group")
         print(f"  It appears in: String theory, M-theory,")
