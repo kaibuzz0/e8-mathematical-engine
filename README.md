@@ -4,6 +4,8 @@
 
 Honoring the exceptional Lie group E8 (248 dimensions) - the most symmetric structure in mathematics.
 
+[Research index](RESEARCH-INDEX.md) · [Offline bibliography reconciliation](e8_inventory.py) · [Timing census](e8_timing.py)
+
 ## Overview
 
 This unified repository combines three mathematical tools:
