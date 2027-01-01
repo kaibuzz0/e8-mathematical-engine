@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-08-17T00:19:57Z",
-  "source_commit": "978782b42ee133c8a764d5a7277d634e057a894b",
+  "generated_at": "2027-01-01T04:55:41Z",
+  "source_commit": "6024224929b2350979346390bd7305f9daf4fd1e",
   "repo": {
     "id": "e8-mathematical-engine",
     "full_name": "kaibuzz0/e8-mathematical-engine",
@@ -9,19 +9,20 @@
     "default_branch": "master"
   },
   "stats": {
-    "tracked_files": 20,
+    "tracked_files": 21,
     "python_files": 9,
     "javascript_typescript_files": 0,
     "workflow_files": 1,
     "test_files": 0
   },
   "repository_tree": {
-    "total_files": 20,
+    "total_files": 21,
     "total_directories": 5,
     "files_truncated": false,
     "directories_truncated": false,
     "top_level": [
       ".github",
+      "AGENTS.md",
       "AI_ARCHITECTURE_REPORT.md",
       "README.md",
       "e8-knowledge",
@@ -70,6 +71,11 @@
         "path": ".github/workflows/command-site-snapshot.yml",
         "name": "command-site-snapshot.yml",
         "extension": ".yml"
+      },
+      {
+        "path": "AGENTS.md",
+        "name": "AGENTS.md",
+        "extension": ".md"
       },
       {
         "path": "AI_ARCHITECTURE_REPORT.md",
@@ -178,6 +184,13 @@
   "evidence": [],
   "agent_ops": {},
   "activity": [
+    {
+      "id": "6024224929b2350979346390bd7305f9daf4fd1e",
+      "type": "commit",
+      "title": "Document ESCAPE checks and evidence for repository workers",
+      "timestamp": "2026-12-31T20:55:34-08:00",
+      "url": "https://github.com/kaibuzz0/e8-mathematical-engine/commit/6024224929b2350979346390bd7305f9daf4fd1e"
+    },
     {
       "id": "978782b42ee133c8a764d5a7277d634e057a894b",
       "type": "commit",
